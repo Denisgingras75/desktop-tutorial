@@ -1,0 +1,14 @@
+{
+  "name": "jitter-cli",
+  "version": "1.0.0",
+  "description": "CLI tool for analyzing JITTEr exam typing passports",
+  "bin": {
+    "jitter": "./cli.js"
+  },
+  "main": "cli.js",
+  "scripts": {
+    "start": "node cli.js"
+  },
+  "keywords": ["keystroke", "biometrics", "exam", "proctoring"],
+  "license": "MIT"
+}

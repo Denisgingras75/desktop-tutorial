@@ -23,6 +23,48 @@ Humans have a typing rhythm. It's like a fingerprint — consistent for you, dif
 4. Click **Load unpacked** → select this folder
 5. Click the JITTEr icon → **Start New Exam**
 
+## CLI Tool
+
+JITTEr includes a command-line tool for analyzing exported typing passports.
+
+### Install
+
+```bash
+npm install -g .
+```
+
+Or run directly:
+
+```bash
+node cli.js <command> [args]
+```
+
+### Commands
+
+```
+jitter analyze  <passport.json>              Analyze biometrics from a passport
+jitter verify   <passport.json>              Verify SHA-256 hash integrity
+jitter compare  <a.json> <b.json>            Compare typing patterns between sessions
+jitter report   <passport.json> [--out file]  Generate a full text report
+jitter help                                   Show help
+```
+
+### Examples
+
+```bash
+# Analyze a student's exam passport
+jitter analyze exam-2024-final.json
+
+# Verify the passport hasn't been tampered with
+jitter verify exam-2024-final.json
+
+# Compare two sessions to check if the same person typed both
+jitter compare student-a.json student-b.json
+
+# Export a report to a file
+jitter report exam-2024-final.json --out report.txt
+```
+
 ## Project Structure
 
 | File | Purpose |
