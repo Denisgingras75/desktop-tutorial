@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#1a1a2e">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icon-192.svg">
+  <title>JITTEr — Exam Writer</title>
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ─── Header ──────────────────────────────────────────────── -->
+    <header id="header">
+      <div class="hdr-left">
+        <h1>JITTEr</h1>
+      </div>
+      <div class="hdr-right">
+        <div id="lockdown-pill" class="pill pill-off">IDLE</div>
+      </div>
+    </header>
+
+    <!-- ─── Info Bar ────────────────────────────────────────────── -->
+    <div id="info-bar" class="hidden">
+      <span id="timer">--:--</span>
+      <span id="word-count">0 words</span>
+      <span id="keystroke-count">0 keys</span>
+    </div>
+
+    <!-- ─── Screens ─────────────────────────────────────────────── -->
+
+    <!-- 1. Setup -->
+    <section id="screen-setup" class="screen active">
+      <div class="card">
+        <h2>Start Your Exam</h2>
+        <div class="field">
+          <label for="inp-name">Your Name</label>
+          <input type="text" id="inp-name" placeholder="Full name" autocomplete="name" enterkeyhint="next">
+        </div>
+        <div class="field">
+          <label for="inp-code">Exam Code</label>
+          <input type="text" id="inp-code" placeholder="From your instructor" autocomplete="off" enterkeyhint="done">
+        </div>
+        <button id="btn-start" class="btn btn-primary">Begin Exam</button>
+        <p class="note">Lockdown activates once you begin. Stay on this page until you submit.</p>
+      </div>
+    </section>
+
+    <!-- 2. Writing -->
+    <section id="screen-write" class="screen">
+      <div id="prompt-bar">
+        <span class="prompt-label">Prompt</span>
+        <p id="exam-prompt">Your exam prompt will appear here.</p>
+      </div>
+      <textarea
+        id="editor"
+        placeholder="Start typing your response..."
+        autocomplete="off"
+        autocorrect="off"
+        autocapitalize="sentences"
+        spellcheck="true"
+        enterkeyhint="enter"
+      ></textarea>
+      <div id="biometrics-bar">
+        <div id="rhythm">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+        </div>
+        <span id="bio-status">Monitoring keystrokes...</span>
+      </div>
+      <button id="btn-review" class="btn btn-primary btn-floating">Review &amp; Submit</button>
+    </section>
+
+    <!-- 3. Review -->
+    <section id="screen-review" class="screen">
+      <div class="card">
+        <h2>Review Submission</h2>
+        <div class="stat-grid">
+          <div class="stat">
+            <span class="stat-label">Authenticity</span>
+            <span id="r-score" class="stat-value">—</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Keystrokes</span>
+            <span id="r-keys" class="stat-value">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Pastes</span>
+            <span id="r-pastes" class="stat-value">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Focus Losses</span>
+            <span id="r-violations" class="stat-value">0</span>
+          </div>
+        </div>
+        <div id="preview-box">
+          <p id="r-preview"></p>
+        </div>
+        <button id="btn-submit" class="btn btn-primary">Submit Exam</button>
+        <button id="btn-back" class="btn btn-ghost">Back to Writing</button>
+      </div>
+    </section>
+
+    <!-- 4. Done -->
+    <section id="screen-done" class="screen">
+      <div class="card center">
+        <div class="done-check">&#10003;</div>
+        <h2>Submitted</h2>
+        <p>Your response and typing passport are recorded.</p>
+        <div id="hash-box">—</div>
+        <p class="note">Save this hash as your receipt.</p>
+      </div>
+    </section>
+
+    <!-- ─── Violation Toast ─────────────────────────────────────── -->
+    <div id="toast" class="hidden">
+      <span id="toast-msg"></span>
+    </div>
+
+    <!-- ─── Lockdown Curtain ────────────────────────────────────── -->
+    <div id="curtain" class="hidden">
+      <div class="curtain-inner">
+        <div class="lock-icon">&#128274;</div>
+        <h2>Lockdown Active</h2>
+        <p>Return to this tab to continue your exam.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

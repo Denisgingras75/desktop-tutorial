@@ -1,0 +1,449 @@
+/**
+ * JITTEr — Writer Styles
+ */
+
+:root {
+  --color-bg: #f8f9fa;
+  --color-surface: #ffffff;
+  --color-primary: #1a1a2e;
+  --color-primary-light: #16213e;
+  --color-accent: #0f3460;
+  --color-text: #1a1a2e;
+  --color-text-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-success: #059669;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --radius: 8px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-size: 14px;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+#jitter-app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* ─── Header ────────────────────────────────────────────────────────── */
+#jitter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 24px;
+  background: var(--color-primary);
+  color: white;
+}
+
+#jitter-header h1 {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.subtitle {
+  font-size: 12px;
+  opacity: 0.6;
+  margin-left: 12px;
+}
+
+.header-left {
+  display: flex;
+  align-items: baseline;
+}
+
+.header-right {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* ─── Badges ────────────────────────────────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-active {
+  background: rgba(5, 150, 105, 0.2);
+  color: #059669;
+}
+
+.badge-neutral {
+  background: rgba(107, 114, 128, 0.2);
+  color: #6b7280;
+}
+
+.badge-warning {
+  background: rgba(217, 119, 6, 0.2);
+  color: #d97706;
+}
+
+.badge-danger {
+  background: rgba(220, 38, 38, 0.2);
+  color: #dc2626;
+}
+
+/* ─── Exam Info Bar ─────────────────────────────────────────────────── */
+#exam-info-bar {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 24px;
+  background: var(--color-primary-light);
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 13px;
+}
+
+#exam-info-bar span {
+  font-weight: 600;
+  color: white;
+}
+
+/* ─── Main Content ──────────────────────────────────────────────────── */
+#writer-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ─── Setup Panel ───────────────────────────────────────────────────── */
+#setup-panel {
+  max-width: 440px;
+  margin: 80px auto;
+  padding: 40px;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+#setup-panel h2 {
+  font-size: 24px;
+  margin-bottom: 24px;
+}
+
+.form-group {
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 2px solid var(--color-border);
+  border-radius: 6px;
+  font-size: 15px;
+  transition: border-color 0.2s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.setup-note {
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* ─── Buttons ───────────────────────────────────────────────────────── */
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  width: 100%;
+  text-align: center;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: white;
+}
+
+.btn-secondary {
+  background: var(--color-border);
+  color: var(--color-text);
+}
+
+.btn-warning {
+  background: var(--color-danger);
+  color: white;
+}
+
+/* ─── Writing Panel ─────────────────────────────────────────────────── */
+#writing-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+}
+
+#prompt-area {
+  padding: 16px 24px;
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+}
+
+#prompt-area h3 {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--color-text-muted);
+  margin-bottom: 6px;
+}
+
+#exam-prompt {
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--color-text);
+}
+
+#editor-container {
+  flex: 1;
+  display: flex;
+  padding: 0;
+}
+
+#exam-editor {
+  flex: 1;
+  padding: 24px;
+  border: none;
+  resize: none;
+  font-size: 16px;
+  line-height: 1.8;
+  font-family: 'Georgia', serif;
+  color: var(--color-text);
+  background: var(--color-surface);
+}
+
+#exam-editor:focus {
+  outline: none;
+}
+
+#exam-editor::placeholder {
+  color: #d1d5db;
+}
+
+/* ─── Typing Indicator ──────────────────────────────────────────────── */
+#typing-indicator {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 24px;
+  background: var(--color-primary);
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 11px;
+}
+
+#rhythm-bar {
+  display: flex;
+  gap: 4px;
+}
+
+.rhythm-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: background 0.15s;
+}
+
+.rhythm-dot.active {
+  background: #059669;
+  box-shadow: 0 0 6px rgba(5, 150, 105, 0.5);
+}
+
+/* ─── Submit Panel ──────────────────────────────────────────────────── */
+#submit-panel {
+  max-width: 500px;
+  margin: 60px auto;
+  padding: 40px;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+#submit-panel h2 {
+  font-size: 22px;
+  margin-bottom: 24px;
+}
+
+#integrity-summary {
+  margin-bottom: 24px;
+}
+
+.integrity-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.integrity-row .label {
+  color: var(--color-text-muted);
+}
+
+.integrity-row .value {
+  font-weight: 700;
+}
+
+.score-good { color: var(--color-success); }
+.score-warn { color: var(--color-warning); }
+.score-bad { color: var(--color-danger); }
+
+#submit-panel .btn {
+  margin-top: 8px;
+}
+
+/* ─── Confirmation Panel ────────────────────────────────────────────── */
+#confirmation-panel {
+  max-width: 500px;
+  margin: 80px auto;
+  padding: 40px;
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  text-align: center;
+}
+
+.confirmation-icon {
+  font-size: 64px;
+  color: var(--color-success);
+  margin-bottom: 16px;
+}
+
+#confirmation-panel h2 {
+  margin-bottom: 12px;
+}
+
+.hash-display {
+  margin: 20px 0;
+  padding: 12px;
+  background: #f3f4f6;
+  border-radius: 6px;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  word-break: break-all;
+  color: var(--color-text-muted);
+}
+
+.small-text {
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+/* ─── Violation Overlay ─────────────────────────────────────────────── */
+#violation-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+}
+
+.violation-content {
+  background: white;
+  padding: 40px;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 400px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.violation-icon {
+  font-size: 48px;
+  color: var(--color-warning);
+  margin-bottom: 12px;
+}
+
+.violation-content h2 {
+  margin-bottom: 12px;
+  color: var(--color-danger);
+}
+
+.violation-content p {
+  margin-bottom: 20px;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+}
+
+/* ─── Lockdown Curtain ──────────────────────────────────────────────── */
+#lockdown-curtain {
+  position: fixed;
+  inset: 0;
+  background: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 99999;
+  color: white;
+  text-align: center;
+}
+
+.curtain-content h1 {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.curtain-content p {
+  font-size: 16px;
+  opacity: 0.7;
+}
+
+/* ─── Responsive ────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  #jitter-header { padding: 10px 16px; }
+  #exam-info-bar { padding: 8px 16px; font-size: 12px; }
+  #setup-panel { margin: 40px 16px; padding: 24px; }
+  #exam-editor { padding: 16px; font-size: 15px; }
+  #submit-panel { margin: 40px 16px; padding: 24px; }
+  #confirmation-panel { margin: 40px 16px; padding: 24px; }
+}
