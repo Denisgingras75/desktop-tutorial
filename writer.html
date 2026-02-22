@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JITTEr — Exam Writer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="jitter-app">
+    <header id="jitter-header">
+      <div class="header-left">
+        <h1>JITTEr</h1>
+        <span class="subtitle">Exam Writer</span>
+      </div>
+      <div class="header-right">
+        <div id="lockdown-badge" class="badge badge-active">LOCKDOWN ACTIVE</div>
+        <div id="auth-status" class="badge badge-neutral">Not Verified</div>
+      </div>
+    </header>
+
+    <div id="exam-info-bar">
+      <div id="exam-name">Exam: <span id="exam-title">—</span></div>
+      <div id="timer">Time: <span id="time-remaining">—</span></div>
+      <div id="word-count">Words: <span id="wc-value">0</span></div>
+    </div>
+
+    <main id="writer-main">
+      <!-- Setup panel shown before exam starts -->
+      <div id="setup-panel">
+        <h2>Start Your Exam</h2>
+        <div class="form-group">
+          <label for="student-name">Your Name</label>
+          <input type="text" id="student-name" placeholder="Enter your full name" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="exam-code">Exam Code</label>
+          <input type="text" id="exam-code" placeholder="Enter the code from your instructor" autocomplete="off">
+        </div>
+        <button id="btn-start-exam" class="btn btn-primary">Begin Exam</button>
+        <p class="setup-note">Once you begin, lockdown mode will activate. You cannot leave this page until you submit.</p>
+      </div>
+
+      <!-- Writing area shown during exam -->
+      <div id="writing-panel" class="hidden">
+        <div id="prompt-area">
+          <h3>Prompt</h3>
+          <p id="exam-prompt">Your exam prompt will appear here.</p>
+        </div>
+        <div id="editor-container">
+          <textarea
+            id="exam-editor"
+            placeholder="Start typing your response here..."
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="true"
+          ></textarea>
+        </div>
+        <div id="typing-indicator">
+          <div id="rhythm-bar">
+            <span class="rhythm-dot"></span>
+            <span class="rhythm-dot"></span>
+            <span class="rhythm-dot"></span>
+            <span class="rhythm-dot"></span>
+            <span class="rhythm-dot"></span>
+          </div>
+          <span id="typing-status">Monitoring typing pattern...</span>
+        </div>
+      </div>
+
+      <!-- Submission panel -->
+      <div id="submit-panel" class="hidden">
+        <h2>Submit Your Exam</h2>
+        <div id="integrity-summary">
+          <div class="integrity-row">
+            <span class="label">Typing Authenticity</span>
+            <span id="authenticity-score" class="value">—</span>
+          </div>
+          <div class="integrity-row">
+            <span class="label">Paste Events</span>
+            <span id="paste-count" class="value">0</span>
+          </div>
+          <div class="integrity-row">
+            <span class="label">Focus Violations</span>
+            <span id="focus-violations" class="value">0</span>
+          </div>
+          <div class="integrity-row">
+            <span class="label">Total Keystrokes</span>
+            <span id="total-keystrokes" class="value">0</span>
+          </div>
+        </div>
+        <button id="btn-submit-exam" class="btn btn-primary">Submit Exam</button>
+        <button id="btn-back-to-writing" class="btn btn-secondary">Back to Writing</button>
+      </div>
+
+      <!-- Post-submission confirmation -->
+      <div id="confirmation-panel" class="hidden">
+        <div class="confirmation-icon">&#10003;</div>
+        <h2>Exam Submitted</h2>
+        <p>Your response and typing passport have been recorded.</p>
+        <div id="passport-hash" class="hash-display">—</div>
+        <p class="small-text">Save this hash as your receipt.</p>
+      </div>
+    </main>
+
+    <!-- Violation overlay -->
+    <div id="violation-overlay" class="hidden">
+      <div class="violation-content">
+        <div class="violation-icon">&#9888;</div>
+        <h2 id="violation-title">Violation Detected</h2>
+        <p id="violation-message">—</p>
+        <button id="btn-dismiss-violation" class="btn btn-warning">Return to Exam</button>
+      </div>
+    </div>
+
+    <!-- Lockdown curtain (covers page during lockdown breaches) -->
+    <div id="lockdown-curtain" class="hidden">
+      <div class="curtain-content">
+        <h1>&#128274; Lockdown Active</h1>
+        <p>Return to the exam tab to continue.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="writer.js"></script>
+</body>
+</html>
