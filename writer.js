@@ -142,7 +142,27 @@
     show(confirmationPanel);
     $("#passport-hash").textContent = passport.hash;
 
+    // Enable passport download
+    const btnDownload = $("#btn-download-passport");
+    if (btnDownload) {
+      btnDownload.addEventListener("click", () => downloadPassport(passport));
+    }
+
     notifyBackground("exam-submitted", passport);
+  }
+
+  function downloadPassport(passport) {
+    const exportData = { ...passport };
+    delete exportData.raw; // raw is internal, not needed in export
+    const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `jitter-passport-${state.examId}-${Date.now()}.json`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
   }
 
   // ─── Keystroke Biometrics Engine ────────────────────────────────────

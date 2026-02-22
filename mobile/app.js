@@ -167,6 +167,24 @@
       localStorage.setItem("jitter-sessions", JSON.stringify(stored));
     } catch { /* storage full or unavailable */ }
 
+    // Enable passport download
+    const btnDl = $("#btn-download");
+    if (btnDl) {
+      btnDl.addEventListener("click", () => {
+        const exportData = { ...passport };
+        delete exportData.raw;
+        const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `jitter-passport-${state.examId}-${Date.now()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      });
+    }
+
     showScreen("done");
   }
 

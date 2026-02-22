@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: ["claude/integrate-lockdown-detection-AO84Z", "main", "master"]
+    branches: ["main", "master"]
 
 permissions:
   contents: read

@@ -1,0 +1,45 @@
+{
+  "version": "1.0.0",
+  "examId": "CS101-FINAL-2024",
+  "student": "John Smith",
+  "startTime": 1700000000000,
+  "endTime": 1700003000000,
+  "content": "A different exam response written by another student. The typing patterns should differ significantly from the other sample.",
+  "wordCount": 20,
+  "biometrics": {
+    "totalKeystrokes": 310,
+    "avgDwellMs": 72.1,
+    "stdDwellMs": 15.3,
+    "avgFlightMs": 188.4,
+    "stdFlightMs": 62.8,
+    "dwellConsistency": 0.212,
+    "flightConsistency": 0.333,
+    "digraphPairs": 32,
+    "topDigraphs": [
+      { "pair": "th", "count": 6, "avgMs": 72.3 },
+      { "pair": "he", "count": 5, "avgMs": 81.4 },
+      { "pair": "er", "count": 4, "avgMs": 65.7 },
+      { "pair": "in", "count": 4, "avgMs": 78.2 },
+      { "pair": "an", "count": 3, "avgMs": 69.8 }
+    ]
+  },
+  "violations": {
+    "pasteEvents": [
+      { "time": 1700001500000, "length": 45, "preview": "The typing patterns should differ significantly" }
+    ],
+    "focusViolations": [
+      { "type": "tab-hidden", "time": 1700001000000 },
+      { "type": "window-blur", "time": 1700001400000 },
+      { "type": "window-blur", "time": 1700002000000 }
+    ],
+    "abnormalBursts": [
+      { "time": 1700001600000, "rate": 18.5, "window": 2 }
+    ]
+  },
+  "authenticityScore": 55,
+  "typingWindows": [
+    { "start": 100, "duration": 30000, "count": 90, "rate": 3.0 },
+    { "start": 30100, "duration": 30000, "count": 105, "rate": 3.5 },
+    { "start": 60100, "duration": 30000, "count": 555, "rate": 18.5 }
+  ]
+}

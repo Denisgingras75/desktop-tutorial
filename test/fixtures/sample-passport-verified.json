@@ -1,0 +1,42 @@
+{
+  "version": "1.0.0",
+  "examId": "TEST-VERIFY-001",
+  "student": "Verify Test",
+  "startTime": 1700000000000,
+  "endTime": 1700003600000,
+  "content": "Test content for hash verification.",
+  "wordCount": 6,
+  "biometrics": {
+    "totalKeystrokes": 100,
+    "avgDwellMs": 90,
+    "stdDwellMs": 25,
+    "avgFlightMs": 130,
+    "stdFlightMs": 40,
+    "dwellConsistency": 0.278,
+    "flightConsistency": 0.308,
+    "digraphPairs": 15,
+    "topDigraphs": [
+      {
+        "pair": "te",
+        "count": 3,
+        "avgMs": 85
+      }
+    ]
+  },
+  "violations": {
+    "pasteEvents": [],
+    "focusViolations": [],
+    "abnormalBursts": []
+  },
+  "authenticityScore": 100,
+  "typingWindows": [
+    {
+      "start": 100,
+      "duration": 30000,
+      "count": 100,
+      "rate": 3.33
+    }
+  ],
+  "hash": "f58d5d3a33e42f17c39fe00b3e9f2b5816299013deca455f1970c952aa029dd2",
+  "raw": "{\"version\":\"1.0.0\",\"examId\":\"TEST-VERIFY-001\",\"student\":\"Verify Test\",\"startTime\":1700000000000,\"endTime\":1700003600000,\"content\":\"Test content for hash verification.\",\"wordCount\":6,\"biometrics\":{\"totalKeystrokes\":100,\"avgDwellMs\":90,\"stdDwellMs\":25,\"avgFlightMs\":130,\"stdFlightMs\":40,\"dwellConsistency\":0.278,\"flightConsistency\":0.308,\"digraphPairs\":15,\"topDigraphs\":[{\"pair\":\"te\",\"count\":3,\"avgMs\":85}]},\"violations\":{\"pasteEvents\":[],\"focusViolations\":[],\"abnormalBursts\":[]},\"authenticityScore\":100,\"typingWindows\":[{\"start\":100,\"duration\":30000,\"count\":100,\"rate\":3.33}]}"
+}

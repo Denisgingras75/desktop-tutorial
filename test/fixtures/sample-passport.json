@@ -1,0 +1,45 @@
+{
+  "version": "1.0.0",
+  "examId": "CS101-FINAL-2024",
+  "student": "Jane Doe",
+  "startTime": 1700000000000,
+  "endTime": 1700003600000,
+  "content": "The quick brown fox jumps over the lazy dog. This is a sample exam response written to demonstrate the JITTEr typing passport format. The keystroke biometrics captured during the writing process provide a unique fingerprint of the author's typing style.",
+  "wordCount": 42,
+  "biometrics": {
+    "totalKeystrokes": 512,
+    "avgDwellMs": 95.3,
+    "stdDwellMs": 28.7,
+    "avgFlightMs": 142.6,
+    "stdFlightMs": 45.2,
+    "dwellConsistency": 0.301,
+    "flightConsistency": 0.317,
+    "digraphPairs": 48,
+    "topDigraphs": [
+      { "pair": "th", "count": 12, "avgMs": 98.5 },
+      { "pair": "he", "count": 10, "avgMs": 105.2 },
+      { "pair": "in", "count": 8, "avgMs": 112.4 },
+      { "pair": "er", "count": 7, "avgMs": 88.9 },
+      { "pair": "an", "count": 6, "avgMs": 95.1 },
+      { "pair": "re", "count": 5, "avgMs": 101.7 },
+      { "pair": "on", "count": 5, "avgMs": 108.3 },
+      { "pair": "es", "count": 4, "avgMs": 92.6 },
+      { "pair": "st", "count": 4, "avgMs": 87.4 },
+      { "pair": "ng", "count": 3, "avgMs": 115.8 }
+    ]
+  },
+  "violations": {
+    "pasteEvents": [],
+    "focusViolations": [
+      { "type": "window-blur", "time": 1700001200000 }
+    ],
+    "abnormalBursts": []
+  },
+  "authenticityScore": 95,
+  "typingWindows": [
+    { "start": 100, "duration": 30000, "count": 120, "rate": 4.0 },
+    { "start": 30100, "duration": 30000, "count": 135, "rate": 4.5 },
+    { "start": 60100, "duration": 30000, "count": 110, "rate": 3.67 },
+    { "start": 90100, "duration": 30000, "count": 128, "rate": 4.27 }
+  ]
+}

@@ -1,0 +1,13 @@
+node_modules/
+npm-debug.log*
+.DS_Store
+Thumbs.db
+*.crx
+*.pem
+*.zip
+.env
+coverage/
+.idea/
+.vscode/
+*.swp
+*.swo
