@@ -33,11 +33,16 @@
     pasteEvents: [],
     focusViolations: [],
     abnormalBursts: [],
+    syntheticEvents: 0,      // count of untrusted (scripted) keyboard events
 
     // Typing rhythm analysis
     typingWindows: [],     // avg speed per 30-second window
     currentWindow: { start: null, count: 0 },
     windowDurationMs: 30000,
+
+    // Anti-replay: timing entropy & drift detection
+    recentIntervals: [],     // last 50 inter-key intervals for entropy check
+    driftWindows: [],        // avg typing speed per 2-min window for fatigue check
 
     // Thresholds
     burstThreshold: 15,      // chars per second that triggers burst alert
@@ -149,22 +154,38 @@
   function onKeyDown(e) {
     if (!state.examActive) return;
 
+    // HARDENED: Detect synthetic (scripted) keyboard events
+    // Real user events have isTrusted=true; dispatchEvent() always sets false
+    if (!e.isTrusted) {
+      state.syntheticEvents++;
+      flagAnomaly("synthetic-event", {
+        key: e.key,
+        count: state.syntheticEvents,
+        time: timestamp(),
+      });
+    }
+
     const t = now();
     const key = e.key;
 
-    // Record raw keystroke
+    // Record raw keystroke (include trust flag)
     state.keystrokes.push({
       type: "down",
       key: key,
       code: e.code,
       time: t,
       timestamp: timestamp(),
+      trusted: e.isTrusted,
     });
 
     // Flight time: gap between last key-up and this key-down
     if (state.lastKeyUp !== null) {
       const flight = t - state.lastKeyUp;
       state.flightTimes.push(flight);
+
+      // Track recent intervals for entropy analysis
+      state.recentIntervals.push(flight);
+      if (state.recentIntervals.length > 50) state.recentIntervals.shift();
 
       // Digraph latency
       if (state.lastKey) {
@@ -269,6 +290,167 @@
     }
   }
 
+  // ─── Anti-Adversary Detection ───────────────────────────────────────
+
+  /**
+   * Detect synthetic events: real keystrokes have isTrusted=true.
+   * Scripts using dispatchEvent() cannot forge this flag.
+   */
+  function detectSyntheticRatio() {
+    if (state.keystrokes.length < 20) return 0;
+    const untrusted = state.keystrokes.filter((k) => !k.trusted).length;
+    return untrusted / state.keystrokes.length;
+  }
+
+  /**
+   * Timing entropy analysis — catches Gaussian-distributed fakes.
+   *
+   * Real human timing has clusters and outliers (thinking pauses, typos,
+   * speed changes). Simulated timing from gaussRandom() produces a smooth
+   * bell curve. We check if the distribution is "too clean" by measuring
+   * how well the intervals sort into evenly-sized bins vs. clumping.
+   *
+   * A Gaussian has low kurtosis spread. Real typing has high kurtosis
+   * (heavy tails from pauses and bursts).
+   */
+  function detectTimingEntropy() {
+    const intervals = state.flightTimes;
+    if (intervals.length < 60) return { suspicious: false, score: 0 };
+
+    // 1. Kurtosis check — real typing has excess kurtosis > 1
+    const m = mean(intervals);
+    const s = stddev(intervals);
+    if (s === 0) return { suspicious: true, score: 30 };
+
+    const n = intervals.length;
+    const fourthMoment = intervals.reduce((sum, v) => sum + ((v - m) / s) ** 4, 0) / n;
+    const kurtosis = fourthMoment - 3; // excess kurtosis (normal = 0)
+
+    // Simulated Gaussian timing has kurtosis near 0; real typing is > 1
+    const kurtSuspicious = kurtosis < 0.5 && n > 80;
+
+    // 2. Autocorrelation check — real typing has correlated intervals
+    // (fast typists stay fast, slow stretches stay slow).
+    // Random/simulated timing has near-zero autocorrelation.
+    let autoCorr = 0;
+    for (let i = 1; i < intervals.length; i++) {
+      autoCorr += (intervals[i] - m) * (intervals[i - 1] - m);
+    }
+    autoCorr /= (intervals.length - 1) * (s * s);
+
+    // Real typing: autocorrelation > 0.15. Simulated: near 0.
+    const corrSuspicious = Math.abs(autoCorr) < 0.08 && n > 80;
+
+    // 3. Benford-style first-digit check on intervals
+    // Real timing has non-uniform first digits; RNG is more uniform
+    const firstDigits = intervals
+      .filter((v) => v >= 10)
+      .map((v) => parseInt(String(Math.floor(v))[0]));
+    const digitCounts = new Array(10).fill(0);
+    firstDigits.forEach((d) => digitCounts[d]++);
+    const total = firstDigits.length;
+    let digitEntropy = 0;
+    if (total > 30) {
+      for (let d = 1; d <= 9; d++) {
+        const p = digitCounts[d] / total;
+        if (p > 0) digitEntropy -= p * Math.log2(p);
+      }
+    }
+    // Perfectly uniform = log2(9) ≈ 3.17. Real typing < 2.8 typically.
+    const digitSuspicious = digitEntropy > 3.0 && total > 50;
+
+    let penalty = 0;
+    if (kurtSuspicious) penalty += 12;
+    if (corrSuspicious) penalty += 12;
+    if (digitSuspicious) penalty += 6;
+
+    return {
+      suspicious: penalty > 0,
+      score: penalty,
+      kurtosis: kurtosis,
+      autocorrelation: autoCorr,
+      digitEntropy: digitEntropy,
+    };
+  }
+
+  /**
+   * Fatigue/drift detection — real humans slow down over time.
+   *
+   * Over a 30+ minute exam, avg typing speed drops 10-25%.
+   * Bots maintain perfectly steady throughput. We compare the first
+   * third's speed to the last third's speed.
+   */
+  function detectFatigueDrift() {
+    const windows = state.typingWindows;
+    if (windows.length < 6) return { suspicious: false, score: 0 };
+
+    const third = Math.floor(windows.length / 3);
+    const firstThird = windows.slice(0, third);
+    const lastThird = windows.slice(-third);
+
+    const earlyRate = mean(firstThird.map((w) => w.rate));
+    const lateRate = mean(lastThird.map((w) => w.rate));
+
+    if (earlyRate === 0) return { suspicious: false, score: 0 };
+
+    const drift = (lateRate - earlyRate) / earlyRate;
+
+    // Real humans: drift is typically -0.08 to -0.30 (slower at end)
+    // Bots: drift is near 0 (perfectly consistent rate)
+    const rateCV = coefficientOfVariation(windows.map((w) => w.rate));
+
+    let penalty = 0;
+
+    // No fatigue at all over 6+ windows is suspicious
+    if (Math.abs(drift) < 0.03 && windows.length >= 8) penalty += 8;
+
+    // Very consistent rate across all windows (low CV) is suspicious
+    if (rateCV < 0.08 && windows.length >= 6) penalty += 7;
+
+    return {
+      suspicious: penalty > 0,
+      score: penalty,
+      drift: drift,
+      rateCV: rateCV,
+    };
+  }
+
+  /**
+   * Digraph consistency check — real typists have a "signature" for
+   * common pairs that's consistent across the session but varies
+   * between pairs. Bots using a lookup table produce digraphs that
+   * are too internally consistent (low per-pair stddev).
+   */
+  function detectDigraphAnomaly() {
+    const pairs = Object.entries(state.digraphs).filter(([, times]) => times.length >= 4);
+    if (pairs.length < 5) return { suspicious: false, score: 0 };
+
+    // Check per-pair CV — real typists: CV 0.15-0.40 per pair.
+    // Bots with tight gaussRandom per pair: CV ~0.10-0.20.
+    const pairCVs = pairs.map(([, times]) => coefficientOfVariation(times));
+    const avgPairCV = mean(pairCVs);
+
+    // Also check cross-pair variance — different pairs should have
+    // meaningfully different average speeds. Bots often compress these.
+    const pairMeans = pairs.map(([, times]) => mean(times));
+    const crossPairCV = coefficientOfVariation(pairMeans);
+
+    let penalty = 0;
+
+    // Per-pair timing too tight
+    if (avgPairCV < 0.12 && pairs.length >= 8) penalty += 8;
+
+    // All pairs too similar in average speed
+    if (crossPairCV < 0.15 && pairs.length >= 8) penalty += 7;
+
+    return {
+      suspicious: penalty > 0,
+      score: penalty,
+      avgPairCV: avgPairCV,
+      crossPairCV: crossPairCV,
+    };
+  }
+
   // ─── Rhythm Analysis ────────────────────────────────────────────────
   function analyzeTypingPattern() {
     const result = {
@@ -287,6 +469,8 @@
 
     // Authenticity scoring
     let score = 100;
+
+    // ─── Original checks ─────────────────────────────────────────
 
     // Heavy paste usage
     score -= state.pasteEvents.length * 15;
@@ -312,6 +496,32 @@
     if (textLen > 0 && state.keystrokes.length / 2 < textLen * 0.3) {
       score -= 25; // probably pasted most of it
     }
+
+    // ─── Hardened checks (anti-adversary) ─────────────────────────
+
+    // Synthetic event detection — instant kill if scripts are injecting keys
+    const syntheticRatio = detectSyntheticRatio();
+    if (syntheticRatio > 0.5) {
+      score -= 50; // majority of events are scripted
+    } else if (syntheticRatio > 0.1) {
+      score -= 30;
+    }
+    result.syntheticRatio = syntheticRatio;
+
+    // Timing entropy — catches Gaussian-generated fake timing
+    const entropy = detectTimingEntropy();
+    score -= entropy.score;
+    result.timingEntropy = entropy;
+
+    // Fatigue drift — real humans slow down, bots don't
+    const fatigue = detectFatigueDrift();
+    score -= fatigue.score;
+    result.fatigueDrift = fatigue;
+
+    // Digraph anomaly — catches lookup-table timing patterns
+    const digraphAnomaly = detectDigraphAnomaly();
+    score -= digraphAnomaly.score;
+    result.digraphAnomaly = digraphAnomaly;
 
     score = Math.max(0, Math.min(100, score));
 
@@ -358,6 +568,13 @@
         pasteEvents: state.pasteEvents,
         focusViolations: state.focusViolations,
         abnormalBursts: state.abnormalBursts,
+        syntheticEvents: state.syntheticEvents,
+      },
+      antiAdversary: {
+        syntheticRatio: analysis.syntheticRatio,
+        timingEntropy: analysis.timingEntropy,
+        fatigueDrift: analysis.fatigueDrift,
+        digraphAnomaly: analysis.digraphAnomaly,
       },
       authenticityScore: analysis.authenticityScore,
       typingWindows: state.typingWindows,
